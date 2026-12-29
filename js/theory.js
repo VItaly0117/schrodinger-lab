@@ -86,7 +86,7 @@
       ['h', 'Як послатися на дослід'], ['p', 'Кнопка «Скопіювати посилання» вгорі сторінки записує в адресу потенціал, усі параметри та режим. Хто відкриє таке посилання, побачить той самий дослід. У звіті наведіть посилання та формулу U(x) з параметрами.'],
       ['p', 'Якщо програму відкрито з папки, адреса починається з file:// і на іншому комп’ютері не спрацює. Тоді передайте частину адреси від знака # і допишіть її до адреси свого index.html.'],
       ['h', 'Приватність'], ['p', 'Програма нічого не надсилає і працює без інтернету. У браузері на цьому комп’ютері зберігаються мова, режим проєктора та відповіді практикуму. Посилання на статті в «Джерелах» відкривають сайти видавців, лише коли ви їх натиснете.'], ['c', 'На цьому сайті внизу сторінки ввімкнено лічильник відвідувань flagcounter.com. Він бачить адресу комп’ютера та визначає за нею країну відвідувача. Відповіді практикуму туди не потрапляють.'],
-      ['h', 'Сторонні частини'], ['ul', ['KaTeX, запис формул. Ліцензія MIT, текст у vendor/katex/LICENSE.', 'Шрифти Tektur та Inter. SIL Open Font License 1.1, тексти в папці vendor/fonts.']],
+      ['h', 'Сторонні частини'], ['ul', ['KaTeX, запис формул. Ліцензія MIT, текст у vendor/katex/LICENSE.', 'Шрифт Inter. SIL Open Font License 1.1, текст у папці vendor/fonts.']],
     ],
     en: [
       ['h', 'What it is'], ['p', 'A laboratory for practical classes in quantum mechanics. You set the potential U, and the program solves the Schrödinger equation and shows levels, wave functions, the motion of a packet and probability clouds. A teacher can give the whole group a link to a ready experiment, and a student can change any number in it.'], ['who'],
@@ -96,7 +96,7 @@
       ['h', 'How to cite an experiment'], ['p', 'The “Copy link” button at the top of the page writes the potential, all parameters and the mode into the address. Whoever opens the link sees the same experiment. In a report give the link and the formula U(x) with its parameters.'],
       ['p', 'If the program is opened from a folder, the address starts with file:// and will not work on another computer. In that case pass on the part of the address starting with # and add it to the address of your own index.html.'],
       ['h', 'Privacy'], ['p', 'The program sends nothing and works without the internet. The browser on this computer stores the language, the projector mode and the assignment answers. Links to papers in “Sources” open the publishers’ sites only when you press them.'], ['c', 'On this site a flagcounter.com visit counter is switched on at the bottom of the page. It sees the address of the computer and works out the visitor’s country from it. Assignment answers do not get there.'],
-      ['h', 'Third-party parts'], ['ul', ['KaTeX, typesetting of formulas. MIT licence, text in vendor/katex/LICENSE.', 'The Tektur and Inter fonts. SIL Open Font License 1.1, texts in the vendor/fonts folder.']],
+      ['h', 'Third-party parts'], ['ul', ['KaTeX, typesetting of formulas. MIT licence, text in vendor/katex/LICENSE.', 'The Inter font. SIL Open Font License 1.1, text in the vendor/fonts folder.']],
     ],
   };
 

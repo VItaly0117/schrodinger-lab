@@ -501,5 +501,21 @@ QM.en = {
  "Коли з’являється p-рівень": "When the p level appears",
  "Під хмарою є список рівнів: літера s означає l = 0, літера p означає l = 1. Зловіть глибину, за якої 1p щойно з’явився, а точне значення вписуйте в поле біля повзунка. Кількість станів видно з форм хмари для однієї енергії.": "There is a list of levels under the cloud: the letter s means l = 0, the letter p means l = 1. Catch the depth at which 1p has just appeared, and type the exact value into the field next to the slider. The number of states is the number of cloud shapes with one energy.",
  "Глибина U₀, за якої з’являється 1p": "Depth U₀ at which 1p appears",
- "Скільки станів має цей рівень?": "How many states does this level have?"
+ "Скільки станів має цей рівень?": "How many states does this level have?",
+ "Рівняння Шредінгера для практичних занять": "The Schrödinger equation for practical classes",
+ "Задайте потенціал, і програма знайде рівні енергії та хвильові функції. Працює у браузері, без встановлення.": "Set a potential and the program finds the energy levels and wave functions. It runs in the browser, nothing to install.",
+ "Задати свою яму": "Set your own well",
+ "Відкрити досліди": "Open the experiments",
+ "Головна": "Home",
+ "Прямокутна яма, її рівні та хвильові функції": "A rectangular well with its levels and wave functions",
+ "Рівні та хвильові функції в будь-якій ямі: за формулою, готовою формою, рисунком від руки чи файлом.": "Levels and wave functions in any well: from a formula, a ready shape, a hand drawing or a file.",
+ "Водень, гелій, сферична яма й довільний U(x, y, z). Хмара ймовірності обертається мишею.": "Hydrogen, helium, a spherical well and an arbitrary U(x, y, z). The probability cloud turns with the mouse.",
+ "Хвильовий пакет і бар’єр, крива T(E), порівняння з квазікласикою, хвиля крізь щілини.": "A wave packet and a barrier, the T(E) curve, comparison with WKB, a wave through slits.",
+ "18 готових дослідів: що зробити і що має вийти. Кожен має власне посилання.": "18 ready experiments: what to do and what should come out. Each has its own link.",
+ "Вісім завдань, 99 варіантів, перевірка відповідей і звіт для друку.": "Eight assignments, 99 variants, answer checking and a printable report.",
+ "Виведення формул, метод розрахунку, словник термінів, джерела.": "Derivations, the numerical method, a glossary, sources.",
+ "Звірено з точними розв’язками": "Checked against exact solutions",
+ "Ці числа щойно порахував ваш браузер. Праворуч точне значення з формули або з літератури.": "Your browser has just computed these numbers. On the right is the exact value from a formula or the literature.",
+ "Уся таблиця звірки": "The full comparison table",
+ "Навчальна програма для занять із квантової механіки.": "A teaching program for quantum mechanics classes."
 };
