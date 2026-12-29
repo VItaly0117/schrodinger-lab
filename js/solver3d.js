@@ -7,6 +7,36 @@
   const QM = root.QM = root.QM || {};
 
   function kernel() {
+    /* Гарячі цикли — окремі функції без замикань: усередині генератора рушій Safari їх майже не оптимізує. */
+    function apply(V, x, y, n, d0, d1, d2) {
+      const s = n + 4, s2 = s * s;
+      for (let k = 2; k < n + 2; k++) for (let j = 2; j < n + 2; j++) {
+        let q = (k * s + j) * s + 2; const e = q + n;
+        for (; q < e; q++) y[q] = (d0 + V[q]) * x[q] + d1 * (x[q - 1] + x[q + 1] + x[q - s] + x[q + s] + x[q - s2] + x[q + s2]) + d2 * (x[q - 2] + x[q + 2] + x[q - 2 * s] + x[q + 2 * s] + x[q - 2 * s2] + x[q + 2 * s2]);
+      }
+    }
+    /* z = A·(H − cc)·y − B·x за один прохід. */
+    function cheb(V, x, y, z, n, d0, d1, d2, A, cc, B) {
+      const s = n + 4, s2 = s * s;
+      for (let k = 2; k < n + 2; k++) for (let j = 2; j < n + 2; j++) {
+        let q = (k * s + j) * s + 2; const e = q + n;
+        for (; q < e; q++) z[q] = A * ((d0 + V[q]) * y[q] + d1 * (y[q - 1] + y[q + 1] + y[q - s] + y[q + s] + y[q - s2] + y[q + s2]) + d2 * (y[q - 2] + y[q + 2] + y[q - 2 * s] + y[q + 2 * s] + y[q - 2 * s2] + y[q + 2 * s2]) - cc * y[q]) - B * x[q];
+      }
+    }
+    function dot(a, b) { let r = 0; for (let q = 0, N = a.length; q < N; q++) r += a[q] * b[q]; return r; }
+    function axpy(A, B, g) { for (let q = 0, N = A.length; q < N; q++) A[q] -= g * B[q]; }
+    function scale(A, g) { for (let q = 0, N = A.length; q < N; q++) A[q] /= g; }
+    /* Поворот базису на місці, шматками, щоб не тримати додаткових масивів. */
+    function rotate(Q, W, m) {
+      const N = Q[0].length, K = 1024, buf = Q.map(() => new Float64Array(K));
+      for (let b = 0; b < N; b += K) {
+        const len = Math.min(K, N - b);
+        for (let p = 0; p < m; p++) { const o = buf[p]; o.fill(0); for (let r = 0; r < m; r++) comb(o, Q[r], W[p][r], b, len); }
+        for (let p = 0; p < m; p++) Q[p].set(len === K ? buf[p] : buf[p].subarray(0, len), b);
+      }
+    }
+    function comb(o, a, w, b, len) { for (let i = 0; i < len; i++) o[i] += w * a[b + i]; }
+    function resid(H, Q, e) { let r = 0; for (let q = 0, N = H.length; q < N; q++) { const d = H[q] - e * Q[q]; r += d * d; } return r; }
     /* V: внутрішні n³ значень; init: наближення з грубішої сітки. */
     return function* solveGrid({ V: Vin, n, L, want, m, init, tol = 3e-4, maxIt = 26 }) {
       const h = 2 * L / n, s = n + 4, s2 = s * s, N = s * s * s, c = 1 / (2 * h * h), V = new Float64Array(N);
@@ -14,13 +44,7 @@
       const each = f => { for (let k = 0, i = 0; k < n; k++) for (let j = 0; j < n; j++) { let q = ((k + 2) * s + j + 2) * s + 2; for (let x = 0; x < n; x++, q++, i++) f(q, i, x, j, k); } };
       each((q, i) => { const v = Vin[i]; V[q] = v; if (v < vmin) vmin = v; if (v > vmax) vmax = v; });
       const d0 = 7.5 * c, d1 = -4 / 3 * c, d2 = c / 12, top = vmax + 16 * c; // строга верхня межа спектра
-      const H = (x, y) => {
-        for (let k = 2; k < n + 2; k++) for (let j = 2; j < n + 2; j++) {
-          let q = (k * s + j) * s + 2; const e = q + n;
-          for (; q < e; q++) y[q] = (d0 + V[q]) * x[q] + d1 * (x[q - 1] + x[q + 1] + x[q - s] + x[q + s] + x[q - s2] + x[q + s2]) + d2 * (x[q - 2] + x[q + 2] + x[q - 2 * s] + x[q + 2 * s] + x[q - 2 * s2] + x[q + 2 * s2]);
-        }
-      };
-      const dot = (a, b) => { let r = 0; for (let q = 0; q < N; q++) r += a[q] * b[q]; return r; };
+      const H = (x, y) => apply(V, x, y, n, d0, d1, d2);
       let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647 - .5;
       const Q = [];
       for (let p = 0; p < m; p++) {
@@ -43,14 +67,14 @@
       for (; it < maxIt; it++) {
         for (let p = 0; p < m; p++) {
           const e = (top - a) / 2, cc = (top + a) / 2; let x = Q[p], y = HX[p], z = T, sg = e / (e0 - cc); const t = 2 / sg;
-          H(x, y); for (let q = 0; q < N; q++) y[q] = (y[q] - cc * x[q]) * sg / e;
-          for (let d = 2; d <= deg; d++) { const sn = 1 / (t - sg); H(y, z); const A = 2 * sn / e, B = sg * sn; for (let q = 0; q < N; q++) z[q] = A * (z[q] - cc * y[q]) - B * x[q]; const o = x; x = y; y = z; z = o; sg = sn; }
+          cheb(V, x, x, y, n, d0, d1, d2, sg / e, cc, 0);
+          for (let d = 2; d <= deg; d++) { const sn = 1 / (t - sg); cheb(V, x, y, z, n, d0, d1, d2, 2 * sn / e, cc, sg * sn); const o = x; x = y; y = z; z = o; sg = sn; }
           Q[p] = y; HX[p] = x; T = z; yield (it + (p + 1) / m) / 7;
         }
         for (let r = 0; r < 2; r++) for (let p = 0; p < m; p++) {
-          for (let o = 0; o < p; o++) { const g = dot(Q[o], Q[p]), A = Q[p], B = Q[o]; for (let q = 0; q < N; q++) A[q] -= g * B[q]; }
+          for (let o = 0; o < p; o++) axpy(Q[p], Q[o], dot(Q[o], Q[p]));
           let g = Math.sqrt(dot(Q[p], Q[p])); if (!(g > 1e-150)) { each(q => { Q[p][q] = rnd(); }); g = Math.sqrt(dot(Q[p], Q[p])); }
-          const A = Q[p]; for (let q = 0; q < N; q++) A[q] /= g;
+          scale(Q[p], g);
         }
         yield (it + 1) / 7;
         for (let p = 0; p < m; p++) H(Q[p], HX[p]);
@@ -67,12 +91,8 @@
           if (off < 1e-22) break;
         }
         const or = Array.from({ length: m }, (_, i) => i).sort((i, j) => M[i][i] - M[j][j]); ev = or.map(i => M[i][i]);
-        const old = Float64Array.from({ length: m }), old2 = Float64Array.from({ length: m }), R = new Float64Array(m), WW = or.map(k => Float64Array.from({ length: m }, (_, o) => W[o][k]));
-        for (let q = 0; q < N; q++) { // поворот базису на місці, без додаткових масивів
-          for (let o = 0; o < m; o++) { old[o] = Q[o][q]; old2[o] = HX[o][q]; }
-          for (let p = 0; p < m; p++) { let x = 0, y = 0; const w = WW[p]; for (let o = 0; o < m; o++) { x += w[o] * old[o]; y += w[o] * old2[o]; } Q[p][q] = x; R[p] += (y - ev[p] * x) ** 2; }
-        }
-        res = 0; for (let p = 0; p < want; p++) res = Math.max(res, Math.sqrt(R[p]));
+        const WW = or.map(k => Float64Array.from({ length: m }, (_, o) => W[o][k])); rotate(Q, WW, m); rotate(HX, WW, m);
+        res = 0; for (let p = 0; p < want; p++) res = Math.max(res, Math.sqrt(resid(HX[p], Q[p], ev[p])));
         a = ev[m - 1] + 1e-3 * Math.max(1e-3, ev[m - 1] - ev[0]); e0 = ev[0];
         if (res < tol) { it++; break; }
       }
