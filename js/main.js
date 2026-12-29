@@ -42,7 +42,8 @@
   $('projector').onclick = () => { const on = document.documentElement.classList.toggle('projector'); $('projector').setAttribute('aria-pressed', String(on)); store.set('qm-proj', on ? '1' : ''); redrawAll(); };
   if (store.get('qm-proj')) $('projector').click();
   if (!Object.keys(QM.en).length) $('lang').hidden = true;
-  $('lang').querySelector('.full').textContent = QM.lang === 'en' ? 'Українська' : 'English'; $('lang').querySelector('.short').textContent = QM.lang === 'en' ? 'УК' : 'EN'; $('lang').lang = QM.lang === 'en' ? 'uk' : 'en';
+  const other = QM.lang === 'en' ? 'Українська' : 'English'; $('lang').setAttribute('aria-label', other); $('lang').title = other; $('lang').lang = QM.lang === 'en' ? 'uk' : 'en'; $('lang').querySelector(`[data-l=${QM.lang}]`).className = 'now';
+  for (const k of ['share', 'projector']) $(k).title = $(k).textContent.trim();
   $('lang').onclick = () => { store.set('qm-lang', QM.lang === 'en' ? 'uk' : 'en'); location.hash = link(cur); location.reload(); };
   QM.copy = async (url, done) => {
     try { await navigator.clipboard.writeText(url); QM.toast(done); }

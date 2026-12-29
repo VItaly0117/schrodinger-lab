@@ -43,7 +43,7 @@ nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--ui)}
 .btn:hover{border-color:currentColor}
 .tools .btn,.prose .btn{border-color:var(--line)}
 .tools .btn:hover,.prose .btn:hover{border-color:var(--ink)}
-.btn.main,.prose .btn.main{background:var(--ui);color:var(--bar);border-color:var(--ui);font-weight:600}
+.btn.main,.prose .btn.main{background:var(--ui);color:var(--paper);border-color:var(--ui);font-weight:600}
 .btn.main:hover,.prose .btn.main:hover{background:var(--press);border-color:var(--press);color:var(--press-ink)}
 .btn.quiet{border-color:transparent;background:none;color:var(--on-soft)}
 .btn.quiet:hover,.btn.quiet[aria-pressed=true]{color:var(--on);border-color:var(--on-line)}
@@ -401,3 +401,40 @@ main:focus{outline:none}
   .live canvas{height:17rem}
 }
 @media (max-width:640px){.parts,.live .under{grid-template-columns:minmax(0,1fr)}.proof th,.proof td{padding:.4rem .3rem}}
+
+/* Шапка: темна смуга, знак програми, іконки з підписами. */
+.top{position:relative;flex-wrap:nowrap;gap:0 2.2rem;min-height:4.4rem;padding:0 1.6rem;margin-bottom:.8rem;background:#14233F;border:0;color:#fff}
+.projector .top{background:#10172B;box-shadow:inset 0 -1px 0 var(--line)}
+.top :focus-visible{outline-color:#9CC3F5}
+.top h1{font-size:1.18rem;flex:none}
+.top h1 a{display:flex;align-items:center;gap:.75rem;color:#fff}
+.top h1 a:hover{color:#fff}
+.mark{width:2.5rem;height:2.5rem;flex:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mark .uw{stroke:#fff;stroke-width:2.6}.mark .ps{stroke:#A994FF;stroke-width:2.6}.mark .lv{stroke:#4FCB9E;stroke-width:1.6}
+.top nav{align-self:stretch;flex-wrap:nowrap;gap:0}
+.top nav a,.top nav a:hover,.top nav a[aria-current]{display:flex;align-items:center;padding:0 .95rem;color:#B9C6DC;font-size:1.02rem;box-shadow:none;position:relative}
+.top nav a:hover,.top nav a[aria-current]{color:#fff}
+.top nav a::after{content:"";position:absolute;left:.95rem;right:.95rem;bottom:0;height:3px;background:#8DB8F2;transform:scaleX(0);transition:transform .2s ease-out}
+.top nav a[aria-current]::after{transform:none}
+.top-tools{gap:.35rem;align-items:center}
+.top-tools .btn{min-height:2.5rem;padding:.3rem .75rem;gap:.5rem;color:#B9C6DC}
+.top-tools .btn svg{display:block;width:1.25rem;height:1.25rem}
+.top-tools .btn.quiet:hover,.top-tools .btn.quiet[aria-pressed=true]{color:#fff;background:#223557;border-color:transparent}
+#lang{gap:0;padding:0;margin-left:.5rem;border:1px solid #4A5D82;overflow:hidden}
+#lang:hover{border-color:#8DA2C8;background:none}
+#lang span{padding:.42rem .65rem;font-size:.92rem}
+#lang .now{background:#fff;color:#14233F;font-weight:600}
+@media (max-width:1340px){.top-tools .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top-tools .btn:not(#lang){padding:.3rem .6rem}}
+@media (min-width:981px) and (max-width:1100px){.top{gap:0 1rem;padding:0 1rem}.top nav a,.top nav a:hover,.top nav a[aria-current]{padding:0 .6rem}.top nav a::after{left:.6rem;right:.6rem}}
+@media (min-width:981px) and (max-width:1430px){.projector .top{flex-wrap:nowrap;gap:0 .8rem}.projector .top nav a{padding:0 .55rem;font-size:.95rem}}
+@media (max-width:980px){
+  .top{gap:0;padding:.5rem .9rem 0;min-height:0}
+  .top h1{font-size:1.05rem}.top h1 a{gap:.55rem}.mark{width:2rem;height:2rem}
+  .top nav{margin:.2rem -.9rem 0;padding:0 .2rem}
+  .top nav a,.top nav a:hover,.top nav a[aria-current]{padding:.3rem .7rem;min-height:2.8rem}
+  .top nav a::after{left:.7rem;right:.7rem}
+  .top-tools{gap:0}.top-tools .btn{min-width:2.5rem}#lang{min-width:0;margin-left:.2rem}
+  #lang .now{display:none}#lang span{min-width:2.4rem;text-align:center}
+}
+@media (min-width:981px) and (max-width:1240px){.top h1{font-size:1.05rem}.top h1 a{gap:.5rem}.mark{width:2rem;height:2rem}.top nav a,.top nav a:hover,.top nav a[aria-current]{padding:0 .5rem}#lang{margin-left:.2rem}#lang span{padding:.42rem .5rem}.projector .top .btn:not(#lang){padding:.3rem .35rem}.projector .top h1 a span{font-size:.95rem}.projector .top nav a{padding:0 .4rem;font-size:.85rem}}
+@media (max-width:1430px){.projector .top-tools .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
